@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-nvd-cpes"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "NVD CPE product dictionary subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-nvd-cpes"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "nvd.cpe/list",
+  "nvd.cpe/get",
+  "nvd.cpe/schema",
+  "health/check",
+]
+subject_kinds = ["nvd.cpe"]
+
+[[env]]
+key = "NVD_CPE_KEYWORD"
+description = "Keyword used to query the NVD CPE API, for example openssl, nginx, or windows."
+required = true
+
+[[env]]
+key = "NVD_CPE_API_URL"
+description = "Optional NVD CPE API URL. Defaults to https://services.nvd.nist.gov/rest/json/cpes/2.0."
+required = false
+
+[[env]]
+key = "NVD_CPE_SEARCH_URL"
+description = "Optional NVD CPE search URL base. Defaults to https://nvd.nist.gov/products/cpe/search/results."
+required = false
+
+[[env]]
+key = "NVD_CPE_API_KEY"
+description = "Optional NVD API key for higher rate limits."
+required = false
+
+[[env]]
+key = "NVD_CPE_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "NVD_CPE_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 20."
+required = false
